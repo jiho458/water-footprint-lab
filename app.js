@@ -166,7 +166,7 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 const scenarioFields = [
   { column: "direct_m3_day", label: "직접 소비 D" },
   { column: "power_kwh_day", label: "구매 전력 E" },
-  { column: "water_l_kwh", label: "전력 물 소비계수 c" },
+  { column: "water_1_kwh", label: "전력 물 소비계수 c" },
 ];
 
 // 빈칸·숫자가 아닌 값·음수는 입력 오류, 0은 유효한 값이다.
@@ -190,7 +190,7 @@ function calcScenario(row) {
   }
   if (errors.length) return { name, errors };
   const D = v.direct_m3_day;
-  const I = v.power_kwh_day * v.water_l_kwh / 1000; // kWh × L/kWh = L → ÷1000 = m³
+  const I = v.power_kwh_day * v.water_1_kwh / 1000; // kWh × L/kWh = L → ÷1000 = m³
   const T = D + I;
   if (!Number.isFinite(I) || !Number.isFinite(T)) return { name, errors: ["계산 가능한 범위를 벗어났습니다"] };
   return { name, D, I, T, errors: [] };
