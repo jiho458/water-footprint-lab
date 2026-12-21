@@ -12,7 +12,7 @@ const components = [
   { key: "grey", column: "회색_L_kg" },
 ];
 const foodColumns = ["품목명", "생산지역", ...components.map(c => c.column), "원문단위", "발표연도", "산정범위", "자료명", "표쪽", "출처URL"];
-const scenarioColumns = ["scenario", "direct_m3_day", "power_kwh_day", "water_l_kwh"];
+const scenarioColumns = ["scenario", "direct_m3_day", "power_kwh_day", "water_1_kwh"];
 const productColumns = ["회사", "모델명", "인증연도", "기준단위", "인증값", "지표단위", "자료명", "출처URL", "수치표URL"];
 let foods = [];
 let products = [];
